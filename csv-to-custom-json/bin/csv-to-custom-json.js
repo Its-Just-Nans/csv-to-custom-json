@@ -72,7 +72,7 @@ const cliAction = async () => {
         let schema;
         let optionsObject = {};
 
-        if (options.options !== null) {
+        if (typeof options.options !== "undefined" && options.options !== null) {
             if (fs.existsSync(options.options)) {
                 try {
                     const goodPath = path.join(process.cwd(), options.options);
@@ -84,7 +84,7 @@ const cliAction = async () => {
                 throw new Error(`ERROR: Can't access to ${options.options}`);
             }
         }
-        if (options.schema !== null) {
+        if (typeof options.schema !== "undefined" && options.schema !== null) {
             if (fs.existsSync(options.schema)) {
                 try {
                     const goodPath = path.join(process.cwd(), options.schema);
