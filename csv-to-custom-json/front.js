@@ -243,9 +243,9 @@ const parseFile = async function (pathToFile, schema, optionsUser) {
                     await clearBuffer();
                 }
             }
-            resolve(finalJson);
+            return finalJson;
         };
-        reader();
+        resolve(reader());
     });
 };
 
