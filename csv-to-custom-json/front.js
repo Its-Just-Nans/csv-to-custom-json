@@ -218,7 +218,7 @@ const parseFile = async function (pathToFile, schema, optionsUser) {
             ) {
                 firstLine = options.overrideFirstLine; // check if same length ?
             } else {
-                firstLine = line.split(options.separator);
+                firstLine = line.replace(/^\uFEFF/, "").split(options.separator);
             }
             if (typeof schema !== "undefined" && schema !== null) {
                 rows = createFieldsBinding(schema);
